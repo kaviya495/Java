@@ -1,0 +1,34 @@
+package com.java.basics;
+
+import java.util.Scanner;
+
+public class StudentGrade2{
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+
+        System.out.print("Enter marks: ");
+        int marks=sc.nextInt();
+
+        if(marks<0||marks>100) 
+        {
+            System.out.println("Invalid Marks");
+        }
+        else if(marks>=90)
+        {
+            System.out.println("A");
+        } 
+        else if(marks>=75)
+        {
+            System.out.println("B");
+        } 
+        else if(marks>=50)
+        {
+            System.out.println("C");
+        } 
+        else 
+        {
+            System.out.println("Fail");
+        }
+        sc.close();
+    }
+}
