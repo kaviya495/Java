@@ -1,0 +1,26 @@
+ response.setContentType("text/html");
+
+        PrintWriter out = response.getWriter();
+
+        HttpSession session = request.getSession(false);
+
+        if (session == null || session.getAttribute("id") == null) {
+            response.sendRedirect("index.html");
+            return;
+        }
+
+        String id = (String) session.getAttribute("id");
+        String name = (String) session.getAttribute("name");
+        String course = (String) session.getAttribute("course");
+
+        out.println("<h2>Student Profile</h2>");
+
+        out.println("Student ID: " + id + "<br><br>");
+        out.println("Student Name: " + name + "<br><br>");
+        out.println("Course: " + course + "<br><br>");
+
+        out.println("<a href='CourseServlet'>View Course</a><br><br>");
+
+        out.println("<a href='LogoutServlet'>Logout</a>");
+    }
+}
